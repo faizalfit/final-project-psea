@@ -1,0 +1,216 @@
+(footprint "C_Rect_L7.2mm_W4.5mm_P5.00mm_Pad2.2mm"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Kapasitor jarak kaki 5 mm. Aturan cetak: pad besar, celah antar-pad >= 1 mm.")
+	(tags "C Rect series Radial pin pitch 5.00mm length 7.2mm width 4.5mm Capacitor R82")
+	(property "Reference" "REF**"
+		(at 2.5 -3.5 0)
+		(layer "F.SilkS")
+		(uuid "04b8e623-df0b-436e-833f-ecc6774373f0")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "C_Rect_L7.2mm_W4.5mm_P5.00mm_Pad2.2mm"
+		(at 2.5 3.5 0)
+		(layer "F.Fab")
+		(uuid "c4d158cc-a0f1-4a3f-89a1-427c6fb8c824")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "43b0dc19-118f-4d79-9e27-475146b401a6")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "5507e2f6-55ca-4619-b051-97c04e0fa561")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "KiLib_Generator" "capacitor/THT/other"
+		(at 0 0 0)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "c5a001a0-b913-4ad7-adff-3557500543e3")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -1.22 -2.37)
+		(end 6.22 -2.37)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "9011d4f4-f7d2-43b4-b19d-6368dcfec77c")
+	)
+	(fp_line
+		(start -1.22 -0.605106)
+		(end -1.22 -2.37)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "c1a2b498-4b21-46ab-8011-770a32e09221")
+	)
+	(fp_line
+		(start -1.22 2.37)
+		(end -1.22 0.605106)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "07254652-882f-4188-bc26-895e81e45b45")
+	)
+	(fp_line
+		(start 6.22 -2.37)
+		(end 6.22 -0.605106)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "0216750c-82dc-40de-b86c-0968f0fce48f")
+	)
+	(fp_line
+		(start 6.22 0.605106)
+		(end 6.22 2.37)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "d3e7971d-83d5-4287-a2a3-00fe4c04b233")
+	)
+	(fp_line
+		(start 6.22 2.37)
+		(end -1.22 2.37)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "a46154cf-c710-4f97-b68a-3b35150fcf8c")
+	)
+	(fp_line
+		(start -1.4 -2.55)
+		(end 6.4 -2.55)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "3fc72d26-27d7-4c8e-b587-805d2c5d9464")
+	)
+	(fp_line
+		(start -1.4 2.55)
+		(end -1.4 -2.55)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "f62b84f8-a173-410c-b889-4fd442d6b026")
+	)
+	(fp_line
+		(start 6.4 -2.55)
+		(end 6.4 2.55)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "d0e5e512-7124-409b-a616-df187b52e74e")
+	)
+	(fp_line
+		(start 6.4 2.55)
+		(end -1.4 2.55)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "7cb79fc8-6a01-4846-beec-84e8bde28e18")
+	)
+	(fp_rect
+		(start -1.1 -2.25)
+		(end 6.1 2.25)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "7dea7b14-b85c-44e7-971d-3e1bc19713c4")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 2.5 0 0)
+		(layer "F.Fab")
+		(uuid "01f6b663-4294-45e4-9617-633ef6b1fede")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" thru_hole circle
+		(at 0 0)
+		(size 2.2 2.2)
+		(drill 0.9)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "762daced-1054-410d-959e-8ce3b234a0e5")
+	)
+	(pad "2" thru_hole circle
+		(at 5 0)
+		(size 2.2 2.2)
+		(drill 0.9)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "36e8d0a7-20ec-4cc2-b5b9-3f2fc31e3a51")
+	)
+	(embedded_fonts no)
+	(model "${KICAD10_3DMODEL_DIR}/Capacitor_THT.3dshapes/C_Rect_L7.2mm_W4.5mm_P5.00mm.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

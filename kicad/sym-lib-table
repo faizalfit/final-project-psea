@@ -1,0 +1,4 @@
+(sym_lib_table
+	(version 7)
+	(lib (name "PSEA_Kel2") (type "KiCad") (uri "${KIPRJMOD}/PSEA_Kel2.kicad_sym") (options "") (descr "Simbol khusus proyek: LM311, 2N2222A, 2N2907A"))
+)
