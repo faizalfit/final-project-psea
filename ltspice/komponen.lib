@@ -1,0 +1,15 @@
+* Model pendekatan dari parameter datasheet (bukan model resmi pabrikan)
+* LM311: open-collector, tunda respons sekitar 200 ns
+*            In+ In- V+ V- OUT GND(emitter)
+.subckt LM311 inp inn vcc vee out gnd
+B1 x 0 V=0.5-0.5*tanh(2000*V(inp,inn))
+R1 x y 1k
+C1 y 0 250p
+S1 out gnd y 0 QOC
+Rq vcc vee 5k
+Rb1 inp 0 100Meg
+Rb2 inn 0 100Meg
+.model QOC SW(Ron=10 Roff=10Meg Vt=.5 Vh=-.2)
+.ends LM311
+* IRF9540N: P-MOSFET -100V, RDS(on) maks 0.117 ohm @ VGS=-10V
+.model IRF9540N VDMOS(pchan Rg=3 Vto=-3.5 Rd=60m Rs=25m Rb=30m Kp=8 Lambda=.01 Cgdmax=1.5n Cgdmin=.1n Cgs=1.1n Cjo=.9n Is=10p tt=150n ksubthres=.1 mfg=approx Vds=-100 Ron=117m Qg=65n)

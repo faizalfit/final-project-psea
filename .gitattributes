@@ -1,0 +1,5 @@
+# File LTspice jangan diubah line ending-nya oleh git
+*.asc -text
+*.asy -text
+*.lib -text
+*.png binary

@@ -1,0 +1,13 @@
+# File hasil Run LTspice (dibuat ulang otomatis, .raw bisa ratusan MB)
+*.raw
+*.log
+*.db
+*.net
+*.op.raw
+*.fft
+*.tmp
+*.bak
+# Sistem
+Thumbs.db
+desktop.ini
+.DS_Store
