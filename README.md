@@ -13,7 +13,10 @@ Mengubah **+12 V menjadi −3 s/d −18 V** (beban sampai 12 Ω / 1,5 A) dengan 
 | `ltspice/02_komponen_nyata.asc` | **Versi untuk dirakit**, nilai standar + model komponen yang bisa dibeli |
 | `ltspice/komponen.lib`, `LM311.asy` | Model IRF9540N dan LM311. **Harus satu folder** dengan file `.asc` |
 | `gambar/` | Gambar skematik dan hasil simulasi |
+| `kicad/` | Proyek KiCad 10: skematik (+ PDF, BOM), **PCB 150 × 100 mm**, library footprint `PSEA_Kel2` |
+| `kicad/fab/` | File cetak PCB: `*-gerber.zip` (Gerber + drill), PDF per layer skala 1:1, gambar 3D |
 | `tools/` | Skrip Python pembuat file `.asc` dan grafik (tidak perlu untuk membuka simulasi) |
+| `tools/kicad/` | Skrip pembuat skematik/PCB KiCad + cek (`build_all.sh`, `route_pcb.sh`, `export_fab.sh`) |
 
 **Cara menjalankan:** buka `.asc` di LTspice, klik Run, lalu klik node `vout`, `ramp`, `vc`, `sw`, atau L1. Hasil `.meas` ada di View > SPICE Output Log.
 Ubah `pos` pada `.param` untuk mengatur Vout (0 = −3 V, 1 = −18 V). Simulasi 01 selesai sekitar 1 menit, 02 sekitar 2 menit.
@@ -165,8 +168,22 @@ Dari total itu, Rp23.700 berasal dari harga listing yang ditemukan, sisanya perk
 - **Polaritas C4 terbalik dari biasanya: kaki + ke GND, kaki − ke Vout.** Salah pasang bisa meledak.
 - Nyalakan ±12 V kontrol **sebelum** +12 V daya. Uji awal memakai *current limit* 0,5 A dan beban ringan.
 - PCB: loop C6–M1–D2–C4 sependek mungkin; jalur daya ≥ 3 mm; ground kontrol dan daya bertemu di satu titik; jauhkan `sum`, `ramp`, dan `vc` dari node sw dan L1.
+- **J1 (masukan +12 V daya): pin 1 = GND, pin 2 = +12 V.** Sengaja dibalik dari urutan biasa agar jalur daya cukup di satu layer. Ikuti tulisan `+12V` / `GND` di PCB.
 - Pastikan `ramp` (sekitar −6,8 s/d +3,4 V, 52 kHz) sudah benar sebelum memasang M1. Jika puncak bawah ramp lebih tinggi dari −3,8 V, batas duty tidak bekerja; kecilkan R11.
 - Ukur L1 dengan LCR meter. Jumlah lilitan dihitung dari AL 93 nH (T106-26) / 81 nH (T130-26), dan induktansi turun saat dialiri arus besar.
+
+## 6a. PCB
+
+![PCB 3D](kicad/fab/3d/inverting_buck_boost_kel2-top.png)
+
+- Ukuran 150 × 100 mm, 4 lubang M3 di sudut. Tahap daya di atas, kontrol di bawah, terminal di tepi: J1 (+12 V daya) kanan, J3 (−Vout, beban luar) kiri, J2 (±12 V kontrol) bawah.
+- **2 layer tanpa via dan tanpa kabel jumper.** Hampir semua jalur di **B.Cu** (bawah). Hanya net `−12V` dan `vcl` yang lewat **F.Cu** (atas, ±24 cm), karena +12 V, GND, dan −12 V harus sampai ke J2, U1, dan U5 sekaligus, dan susunan itu tidak bisa dibuat 1 layer tanpa persilangan.
+- Aturan tukang PCB terpenuhi: jalur ≥ 0,8 mm (daya 3 mm, cabang 1–1,5 mm), clearance ≥ 1 mm, jarak tembaga ke tepi ≥ 1 mm, lubang terkecil 0,8 mm. DRC KiCad 0 pelanggaran, 0 belum terhubung, dan cocok dengan skematik (parity 0).
+- D2 dan M1 berdiri di tepi atas dengan tab menghadap ke luar. Kotak "HEATSINK" (25 mm) di belakangnya bebas komponen dan bebas jalur atas. Kedua tab ada di node sw (berdenyut 0–30 V): jangan sentuh saat menyala, dan pakai isolator mika jika heatsink disatukan atau dipasang ke casing.
+- **Untuk cetak**: kirim `kicad/fab/inverting_buck_boost_kel2-cetak-pcb.pdf` (10 halaman: spesifikasi, tiap layer 1:1, peta bor). Kalau jasa cetak menerima Gerber, lebih baik sertakan juga `kicad/fab/inverting_buck_boost_kel2-gerber.zip`.
+- Transfer toner sendiri: cetak 100%. Layer bawah pakai halaman 4 (`B.Cu` **tidak** dicerminkan), layer atas pakai halaman 3 (`F.Cu` cermin), karena kertas ditempel terbalik ke tembaga.
+- Jika lubang **tidak** dilapisi tembaga (non-PTH), kaki ini wajib disolder di sisi **atas dan bawah**: U1 pin 11, U5 pin 2 dan 4, J2 pin 3 (−12 V), C12 pin 2, C14 pin 2, D4 pin 1, R10 pin 2.
+- PCB dibuat oleh `tools/kicad/route_pcb.sh` (posisi komponen dan jalur daya di `pcb_layout.py`, sisanya Freerouting). Setelah PCB diedit manual di KiCad, file KiCad-lah sumber utamanya; jangan jalankan skrip itu ke folder `kicad/` lagi.
 
 ## 7. Batasan simulasi
 
@@ -176,7 +193,7 @@ Dari total itu, Rp23.700 berasal dari harga listing yang ditemukan, sisanya perk
 
 ## 8. Yang masih perlu dikerjakan kelompok
 
-- [ ] Layout PCB (satu papan untuk semua komponen)
+- [x] Layout PCB (satu papan untuk semua komponen), lihat bagian 6a
 - [ ] Rakit dan ukur: ramp, gate, sw, Vout, ripple, efisiensi; bandingkan dengan tabel bagian 3
 - [ ] Laporan **tulis tangan tinta biru**, A4, tanggal di setiap halaman: Teori, Percobaan, Analisa, Kesimpulan, Lampiran
 - [ ] Cover diketik, gabung jadi PDF bernama `NRP NAMA`, tiap anggota upload di MyITS Classroom

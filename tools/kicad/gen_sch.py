@@ -276,12 +276,12 @@ sch.rect((132.08, 110.49), (360.68, 172.72))
 sch.text("E. TAHAP DAYA (INVERTING BUCK-BOOST)", (134.62, 115.57), 1.8, True)
 sch.text("Jalur daya >= 3 mm, loop C6-M1-D2-C4 sependek mungkin", (134.62, 119.38))
 
-j1 = sch.sym("Connector:Screw_Terminal_01x02", "J1", "+12V DAYA", (139.7, 132.08), mirror="y",
+j1 = sch.sym("Connector:Screw_Terminal_01x02", "J1", "+12V DAYA", (139.7, 134.62), rot=180,
              fp=FP["TB2"], fields="H", ref_at=(139.7, 127.0), val_at=(139.7, 140.97))
-sch.wire(sch.pin(j1, 1), (147.32, 132.08), (156.21, 132.08))
+sch.wire(sch.pin(j1, 2), (147.32, 132.08), (156.21, 132.08))
 sch.label("vin", (147.32, 132.08))
 f1 = sch.sym("Device:Fuse", "F1", "5A", (160.02, 132.08), rot=90, fp=FP["FUSE"], fields="H")
-sch.wire(sch.pin(j1, 2), (149.86, 134.62), (149.86, 154.94))
+sch.wire(sch.pin(j1, 1), (149.86, 134.62), (149.86, 154.94))
 rail = [sch.pin(f1, 2), (167.64, 132.08), (175.26, 132.08)]
 c6 = ecap("C6", "1000u/25V", (180.34, 143.51), fp="CP12")
 c9 = ecap("C9", "1000u/25V", (196.85, 143.51), fp="CP12")
@@ -440,6 +440,7 @@ notes = [
     "   Tab M1 = drain = sw, tab D2 = katoda = sw.",
     "7. Pastikan ramp ~ -6,8 ... +3,4 V sebelum memasang M1. Jika puncak bawah ramp > -3,8 V, kecilkan R11.",
     "8. U5 pin 5 (BAL) dan pin 6 (STRB) disambung (anti-osilasi), tidak ke mana-mana lagi.",
+    "9. J1: pin 1 = GND daya, pin 2 = +12 V (sengaja dibalik agar jalur daya PCB cukup 1 layer). Ikuti tanda di PCB.",
 ]
 for i, s in enumerate(notes):
     sch.text(s, (269.24, 182.88 + i * 3.175), 1.8 if i == 0 else 1.27, i == 0)
