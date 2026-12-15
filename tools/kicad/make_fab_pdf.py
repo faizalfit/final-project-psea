@@ -32,7 +32,7 @@ SPEC = [
     "Tebal papan: 1,6 mm",
     "Jalur minimum 0,8 mm; jarak antar tembaga minimum 1 mm",
     "Lubang kaki komponen 0,8 - 1,4 mm; lubang mekanik 2,7 / 3,2 / 3,5 mm",
-    "Lubang kaki komponen dirancang berlapis tembaga (PTH)",
+    "Lubang kaki komponen sebaiknya PTH; tanpa PTH papan tetap bisa dirakit",
     "Cetak skala 100% (Actual size), jangan Fit to page.",
     "Jika bisa menerima Gerber, pakai " + N + "-gerber.zip",
 ]

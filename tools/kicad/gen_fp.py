@@ -320,6 +320,10 @@ fp.Reference().SetPosition(V(2.5, -3.8))
 fp.Value().SetPosition(V(2.5, 3.8))
 fp.Value().SetLayer(pcbnew.F_Fab)
 redo_courtyard(fp, extra=[(-0.25, -2.9, 5.25, 2.9)])
+m3d = pcbnew.FP_3DMODEL()
+m3d.m_Filename = "${KICAD10_3DMODEL_DIR}/Capacitor_THT.3dshapes/CP_Radial_D5.0mm_P2.50mm.step"
+m3d.m_Offset = pcbnew.VECTOR3D(1.25, 0, 0)        # body centred between the spread legs
+fp.Models().push_back(m3d)
 finish(fp, "CP_Radial_D5.0mm_P5.00mm_Pad2.2mm",
        "Elco radial D5 mm (10 uF, 2,2 uF), kaki dibengkokkan ke jarak 5 mm, pad 1 = kaki +." + SHOP)
 

@@ -16,7 +16,7 @@ Mengubah **+12 V menjadi −3 s/d −18 V** (beban sampai 12 Ω / 1,5 A) dengan 
 | `kicad/` | Proyek KiCad 10: skematik (+ PDF, BOM), **PCB 150 × 100 mm**, library footprint `PSEA_Kel2` |
 | `kicad/fab/` | File cetak PCB: `*-gerber.zip` (Gerber + drill), PDF per layer skala 1:1, gambar 3D |
 | `tools/` | Skrip Python pembuat file `.asc` dan grafik (tidak perlu untuk membuka simulasi) |
-| `tools/kicad/` | Skrip pembuat skematik/PCB KiCad + cek (`build_all.sh`, `route_pcb.sh`, `export_fab.sh`) |
+| `tools/kicad/` | Skrip pembuat skematik/PCB KiCad + cek (`build_all.sh`, `route_pcb.sh`, `check_layout.py`, `export_fab.sh`) |
 
 **Cara menjalankan:** buka `.asc` di LTspice, klik Run, lalu klik node `vout`, `ramp`, `vc`, `sw`, atau L1. Hasil `.meas` ada di View > SPICE Output Log.
 Ubah `pos` pada `.param` untuk mengatur Vout (0 = −3 V, 1 = −18 V). Simulasi 01 selesai sekitar 1 menit, 02 sekitar 2 menit.
@@ -113,7 +113,7 @@ Harga lengkap ada di tabel bagian 5.4.
 
 | Nilai | Ref | Nilai | Ref |
 |---|---|---|---|
-| 10 Ω | R12 | 10 kΩ | R2, R7 |
+| 10 Ω | R12, R14 (snubber) | 10 kΩ | R2, R7 |
 | 470 Ω (**½ W**) | R6 | 18 kΩ | R11 (`Rlim`) |
 | 1 kΩ | R5, bias TL431 | 22 kΩ | R9 |
 | 1,5 kΩ | R3 | 39 kΩ | R10 |
@@ -143,21 +143,22 @@ Harga "Tokopedia" adalah hasil pencarian 12 Desember 2026 (link ke listing). Har
 | 9 | Elco 1000 µF / 25 V low ESR | C6 | 2 | Rp3.000 | Rp6.000 | perkiraan |
 | 10 | Elco 10 µF / 25 V | decoupling rel | 3 | Rp300 | Rp900 | perkiraan |
 | 11 | Elco 2,2 µF / 25 V | C5 | 1 | Rp300 | Rp300 | perkiraan |
-| 12 | Kapasitor keramik 100 nF | decoupling | 8 | Rp200 | Rp1.600 | perkiraan |
-| 13 | Kapasitor film 2,2 nF / 220 nF / 1 nF | C1, C2, C3 | 3 | Rp1.000 | Rp3.000 | perkiraan |
+| 12 | Kapasitor keramik 100 nF | C8, C10–C14, C18 (+1 cadangan) | 8 | Rp200 | Rp1.600 | perkiraan |
+| 13 | Kapasitor film 2,2 nF / 220 nF / 1 nF / 1 nF 100 V | C1, C2, C3, C19 (snubber) | 4 | Rp1.000 | Rp4.000 | perkiraan |
 | 14 | 2N2222A | Q1 | 1 | Rp500 | Rp500 | perkiraan |
 | 15 | 2N2907A | Q2 | 1 | Rp500 | Rp500 | perkiraan |
 | 16 | 1N4148 | D1, D3, D4 | 3 | Rp100 | Rp300 | perkiraan |
-| 17 | Resistor ¼ W metal film 1 % | lihat tabel resistor | 13 | Rp150 | Rp1.950 | perkiraan |
+| 17 | Resistor ¼ W metal film 1 % | lihat tabel resistor | 14 | Rp150 | Rp2.100 | perkiraan |
 | 18 | Resistor 470 Ω ½ W | R6 | 1 | Rp200 | Rp200 | perkiraan |
 | 19 | Potensiometer B50K + knob | Rpot | 1 | Rp4.000 | Rp4.000 | perkiraan |
 | 20 | Resistor 12 Ω / 50 W aluminium | Rload | 1 | Rp25.000 | Rp25.000 | perkiraan |
 | 21 | Heatsink TO-220 + mika + ring isolator | M1, D2 | 2 | Rp3.500 | Rp7.000 | perkiraan |
 | 22 | Fuse 5 A + dudukan | input | 1 | Rp3.000 | Rp3.000 | perkiraan |
-| 23 | Terminal blok 2 pin | input, output, ±12 V | 4 | Rp1.500 | Rp6.000 | perkiraan |
+| 23 | Terminal blok jarak 5,08 mm: 2 × 2 pin + 1 × 3 pin | J1, J3 (2 pin), J2 (3 pin) | 3 | Rp1.500 | Rp4.500 | perkiraan |
 | 24 | Soket IC DIP-14 + DIP-8 | U1–U5 | 1 | Rp1.500 | Rp1.500 | perkiraan |
 | 25 | PCB FR4 polos 10 × 15 cm | - | 1 | Rp15.000 | Rp15.000 | perkiraan |
-| | **Total** | | | | **Rp126.450** | |
+| 26 | Baut + mur + ring lebar M3 **nilon** | pengikat L1 | 1 | Rp1.000 | Rp1.000 | perkiraan |
+| | **Total** | | | | **Rp127.100** | |
 
 Dari total itu, Rp23.700 berasal dari harga listing yang ditemukan, sisanya perkiraan. Untuk C4 yang lebih awet bisa dipakai Panasonic FM 470 µF/35 V, [listing Rp44.700](https://www.tokopedia.com/pulseindonesia/capacitor-elco-panasonic-35v-470uf-low-impedance-esr-low-esr) dengan minimal beli 3 pcs (cek apakah harga itu per pcs atau per paket).
 
@@ -172,23 +173,37 @@ Dari total itu, Rp23.700 berasal dari harga listing yang ditemukan, sisanya perk
 - Pastikan `ramp` (sekitar −6,8 s/d +3,4 V, 52 kHz) sudah benar sebelum memasang M1. Jika puncak bawah ramp lebih tinggi dari −3,8 V, batas duty tidak bekerja; kecilkan R11.
 - Ukur L1 dengan LCR meter. Jumlah lilitan dihitung dari AL 93 nH (T106-26) / 81 nH (T130-26), dan induktansi turun saat dialiri arus besar.
 
-## 6a. PCB
+## 6a. PCB (Rev 2)
 
 ![PCB 3D](kicad/fab/3d/inverting_buck_boost_kel2-top.png)
 
-- Ukuran 150 × 100 mm, 4 lubang M3 di sudut. Tahap daya di atas, kontrol di bawah, terminal di tepi: J1 (+12 V daya) kanan, J3 (−Vout, beban luar) kiri, J2 (±12 V kontrol) bawah.
-- **2 layer tanpa via dan tanpa kabel jumper.** Hampir semua jalur di **B.Cu** (bawah). Hanya net `−12V` dan `vcl` yang lewat **F.Cu** (atas, ±24 cm), karena +12 V, GND, dan −12 V harus sampai ke J2, U1, dan U5 sekaligus, dan susunan itu tidak bisa dibuat 1 layer tanpa persilangan.
-- Aturan tukang PCB terpenuhi: jalur ≥ 0,8 mm (daya 3 mm, cabang 1–1,5 mm), clearance ≥ 1 mm, jarak tembaga ke tepi ≥ 1 mm, lubang terkecil 0,8 mm. DRC KiCad 0 pelanggaran, 0 belum terhubung, dan cocok dengan skematik (parity 0).
-- D2 dan M1 berdiri di tepi atas dengan tab menghadap ke luar. Kotak "HEATSINK" (25 mm) di belakangnya bebas komponen dan bebas jalur atas. Kedua tab ada di node sw (berdenyut 0–30 V): jangan sentuh saat menyala, dan pakai isolator mika jika heatsink disatukan atau dipasang ke casing.
+- Ukuran 150 × 100 mm, 4 lubang M3. Tahap daya di atas, kontrol di bawah, terminal di tepi: J1 (+12 V daya) kanan, J3 (−Vout, beban luar) kiri, J2 (±12 V kontrol) bawah.
+- **2 layer, tanpa via dan tanpa kabel jumper.** Hampir semua jalur di **B.Cu** (bawah), ditambah *copper pour* GND dan PGND yang hanya bertemu di NT1. **F.Cu** (atas, ±28 cm) hanya berisi 4 penyeberangan: `+12V`, `−12V`, `vc`, dan `ss`.
+- Aturan tukang PCB terpenuhi: jalur ≥ 0,8 mm (daya 3 mm), clearance ≥ 1 mm, jarak tembaga ke tepi ≥ 1 mm, lubang terkecil 0,8 mm. DRC KiCad 0 pelanggaran, 0 belum terhubung, dan cocok dengan skematik (parity 0).
+- Yang diperbaiki dari Rev 1 (diukur di tembaga dengan `tools/kicad/check_layout.py`):
+
+  | Besaran | Rev 1 | Rev 2 |
+  |---|---|---|
+  | Loop daya C6–M1–D2–C4 | 2.000 mm² | 617 mm² |
+  | Loop frekuensi tinggi C10–M1–D2–C8 | 2.022 mm² | 455 mm² |
+  | C11 → U1 pin 4 (+12 V) | 92 mm | 10 mm |
+  | C12 → U1 pin 11 (−12 V) | 37 mm | 10 mm |
+  | GND C14 → U5 pin 1 | 176 mm | 15 mm |
+  | Jalur `vcl` ke komparator | 119 mm | 8 mm |
+  | Kaki layer atas yang tertutup badan komponen | 4 | 0 |
+
+- **Jika lubang tidak dilapisi tembaga (non-PTH)**, 9 titik ini wajib disolder di sisi **atas dan bawah**: kaki **C11 (+12V)**, **C12 (−12V)**, **C13 (+12V)**, **C14 (−12V)**, **R10 (kaki yang dekat tepi bawah papan)**, **R13 (kaki kiri, dekat R2)**, **D4 (anoda, tanpa tanda K)**, serta **TP2** dan **TP3** (isi lubangnya dengan potongan kaki resistor). Pasang komponen itu sedikit terangkat supaya solder bisa masuk. Cek dengan multimeter sebelum memasang IC.
+- D2 dan M1 berdiri di tepi atas dengan tab menghadap ke luar. Pakai heatsink yang siripnya mengarah **ke luar papan**, karena C19 dan R14 ada di antara D2 dan M1. Kedua tab ada di node sw (berdenyut 0–30 V): jangan sentuh saat menyala, dan pakai isolator mika jika heatsink disatukan atau dipasang ke casing.
+- L1 diikat dengan baut, ring, dan mur M3 **nilon** lewat lubang tengahnya. Jangan pakai baut logam, karena ada tembaga PGND di bawahnya.
+- **Sebelum memesan**, cetak halaman 8 PDF pada skala 100% lalu cocokkan dengan part asli, terutama kaki potensio RV1 (jarak 5 mm, lubang 1,3 mm), dudukan fuse F1 (jarak kaki 22,5 mm), dan L1.
 - **Untuk cetak**: kirim `kicad/fab/inverting_buck_boost_kel2-cetak-pcb.pdf` (10 halaman: spesifikasi, tiap layer 1:1, peta bor). Kalau jasa cetak menerima Gerber, lebih baik sertakan juga `kicad/fab/inverting_buck_boost_kel2-gerber.zip`.
 - Transfer toner sendiri: cetak 100%. Layer bawah pakai halaman 4 (`B.Cu` **tidak** dicerminkan), layer atas pakai halaman 3 (`F.Cu` cermin), karena kertas ditempel terbalik ke tembaga.
-- Jika lubang **tidak** dilapisi tembaga (non-PTH), kaki ini wajib disolder di sisi **atas dan bawah**: U1 pin 11, U5 pin 2 dan 4, J2 pin 3 (−12 V), C12 pin 2, C14 pin 2, D4 pin 1, R10 pin 2.
-- PCB dibuat oleh `tools/kicad/route_pcb.sh` (posisi komponen dan jalur daya di `pcb_layout.py`, sisanya Freerouting). Setelah PCB diedit manual di KiCad, file KiCad-lah sumber utamanya; jangan jalankan skrip itu ke folder `kicad/` lagi.
+- PCB dibuat oleh `tools/kicad/route_pcb.sh` dari `pcb_layout.py` (posisi komponen dan semua jalur). Setelah PCB diedit manual di KiCad, file KiCad-lah sumber utamanya; jangan jalankan skrip itu ke folder `kicad/` lagi.
 
 ## 7. Batasan simulasi
 
 - Model IRF9540N dan LM311 adalah **pendekatan dari parameter datasheet**, bukan model resmi. TL074 memakai `UniversalOpAmp2` (GBW 3 MHz, 13 V/µs, rail 1,5 V). TL431 dimodelkan sebagai sumber 2,495 V.
-- Induktor linear: saturasi inti tidak disimulasikan. Induktansi parasitik PCB juga tidak, jadi node sw nyata akan punya *ringing*. Sediakan tempat snubber RC (mis. 10 Ω + 1 nF) paralel D2.
+- Induktor linear: saturasi inti tidak disimulasikan. Induktansi parasitik PCB juga tidak, jadi node sw nyata akan punya *ringing*. Tempat snubber RC (R14 10 Ω + C19 1 nF, paralel D2) sudah ada di PCB.
 - Tidak ada proteksi hubung-singkat output. Fuse hanya perlindungan terakhir.
 
 ## 8. Yang masih perlu dikerjakan kelompok
