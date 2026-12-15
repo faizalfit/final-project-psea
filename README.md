@@ -195,9 +195,9 @@ Dari total itu, Rp23.700 berasal dari harga listing yang ditemukan, sisanya perk
 - **Jika lubang tidak dilapisi tembaga (non-PTH)**, 9 titik ini wajib disolder di sisi **atas dan bawah**: kaki **C11 (+12V)**, **C12 (−12V)**, **C13 (+12V)**, **C14 (−12V)**, **R10 (kaki yang dekat tepi bawah papan)**, **R13 (kaki kiri, dekat R2)**, **D4 (anoda, tanpa tanda K)**, serta **TP2** dan **TP3** (isi lubangnya dengan potongan kaki resistor). Pasang komponen itu sedikit terangkat supaya solder bisa masuk. Cek dengan multimeter sebelum memasang IC.
 - D2 dan M1 berdiri di tepi atas dengan tab menghadap ke luar. Pakai heatsink yang siripnya mengarah **ke luar papan**, karena C19 dan R14 ada di antara D2 dan M1. Kedua tab ada di node sw (berdenyut 0–30 V): jangan sentuh saat menyala, dan pakai isolator mika jika heatsink disatukan atau dipasang ke casing.
 - L1 diikat dengan baut, ring, dan mur M3 **nilon** lewat lubang tengahnya. Jangan pakai baut logam, karena ada tembaga PGND di bawahnya.
-- **Sebelum memesan**, cetak halaman 8 PDF pada skala 100% lalu cocokkan dengan part asli, terutama kaki potensio RV1 (jarak 5 mm, lubang 1,3 mm), dudukan fuse F1 (jarak kaki 22,5 mm), dan L1.
-- **Untuk cetak**: kirim `kicad/fab/inverting_buck_boost_kel2-cetak-pcb.pdf` (10 halaman: spesifikasi, tiap layer 1:1, peta bor). Kalau jasa cetak menerima Gerber, lebih baik sertakan juga `kicad/fab/inverting_buck_boost_kel2-gerber.zip`.
-- Transfer toner sendiri: cetak 100%. Layer bawah pakai halaman 4 (`B.Cu` **tidak** dicerminkan), layer atas pakai halaman 3 (`F.Cu` cermin), karena kertas ditempel terbalik ke tembaga.
+- **Sebelum memesan**, cetak halaman 6 PDF pada skala 100% lalu cocokkan dengan part asli, terutama kaki potensio RV1 (jarak 5 mm, lubang 1,3 mm), dudukan fuse F1 (jarak kaki 22,5 mm), dan L1.
+- **Untuk cetak**: kirim `kicad/fab/inverting_buck_boost_kel2-cetak-pcb.pdf` (7 halaman skala 1:1: spesifikasi, F.Cu, B.Cu, F.Mask, B.Mask, F.Silkscreen, peta bor). Kalau jasa cetak menerima Gerber, lebih baik sertakan juga `kicad/fab/inverting_buck_boost_kel2-gerber.zip`.
+- Transfer toner sendiri: cetak 100%. Layer bawah pakai `kicad/fab/pdf/*-B_Cu.pdf` (**tidak** dicerminkan), layer atas pakai `*-F_Cu_mirror.pdf` (cermin), karena kertas ditempel terbalik ke tembaga.
 - PCB dibuat oleh `tools/kicad/route_pcb.sh` dari `pcb_layout.py` (posisi komponen dan semua jalur). Setelah PCB diedit manual di KiCad, file KiCad-lah sumber utamanya; jangan jalankan skrip itu ke folder `kicad/` lagi.
 
 ## 7. Batasan simulasi
