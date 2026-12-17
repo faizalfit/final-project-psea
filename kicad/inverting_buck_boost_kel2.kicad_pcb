@@ -271,7 +271,7 @@
 		(layer "F.Cu")
 		(uuid "11351300-bb0e-43ad-98c6-8a56c68ec846")
 		(at 119 73 180)
-		(descr "Toroid T106-26 (D 26,9 mm) tidur, lilit sendiri kawat 1 mm, Isat >= 8 A. Lubang tengah 3,5 mm untuk baut nilon / cable tie. Aturan cetak: pad besar, celah antar-pad >= 1 mm.")
+		(descr "Toroid jadi 100 uH 3 A, posisi tidur, D badan maks 30 mm (seukuran T106). Lubang tengah 3,5 mm untuk baut nilon / cable tie. Aturan cetak: pad besar, celah antar-pad >= 1 mm.")
 		(property "Reference" "L1"
 			(at -0.001243 16.990763 0)
 			(layer "F.SilkS")
@@ -283,7 +283,7 @@
 				)
 			)
 		)
-		(property "Value" "47u"
+		(property "Value" "100u/3A"
 			(at 0 16.5 180)
 			(layer "F.Fab")
 			(uuid "603f3817-a3fe-49a1-a229-efa8631ff559")
@@ -315,7 +315,7 @@
 				)
 			)
 		)
-		(property "Catatan" "T106-26, ~23 lilit kawat email 1 mm, Isat >= 8 A"
+		(property "Catatan" "Toroid jadi 100 uH 3 A (bukan lilit sendiri), DCR <= 0,1 ohm. Beban maks 2 x 47 ohm paralel di -18 V"
 			(at 0 0 180)
 			(layer "F.SilkS")
 			(hide yes)
@@ -387,7 +387,7 @@
 			(layer "F.Fab")
 			(uuid "6a0c30a1-006a-4f60-ba02-04730b0238cb")
 		)
-		(fp_text user "T106 47uH"
+		(fp_text user "100uH 3A"
 			(at 0 -10.5 180)
 			(layer "F.SilkS")
 			(uuid "2265fd83-4b98-4958-a8dc-070c6d32fd72")

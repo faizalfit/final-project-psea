@@ -3,7 +3,7 @@
 	(generator "pcbnew")
 	(generator_version "10.0")
 	(layer "F.Cu")
-	(descr "Toroid T106-26 (D 26,9 mm) tidur, lilit sendiri kawat 1 mm, Isat >= 8 A. Lubang tengah 3,5 mm untuk baut nilon / cable tie. Aturan cetak: pad besar, celah antar-pad >= 1 mm.")
+	(descr "Toroid jadi 100 uH 3 A, posisi tidur, D badan maks 30 mm (seukuran T106). Lubang tengah 3,5 mm untuk baut nilon / cable tie. Aturan cetak: pad besar, celah antar-pad >= 1 mm.")
 	(property "Reference" ""
 		(at 0 -16.5 0)
 		(layer "F.SilkS")
@@ -103,7 +103,7 @@
 		(layer "F.Fab")
 		(uuid "b8a9061f-dbe9-47b5-bcc4-bc0be28cf934")
 	)
-	(fp_text user "T106 47uH"
+	(fp_text user "100uH 3A"
 		(at 0 -10.5 0)
 		(layer "F.SilkS")
 		(uuid "7847266b-c146-4e1e-a631-c9e4fca0f4fb")

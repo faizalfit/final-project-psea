@@ -181,7 +181,7 @@ Dari total itu, Rp23.700 berasal dari harga listing yang ditemukan, sisanya perk
 
 - Ukuran 150 × 100 mm, 4 lubang M3. Tahap daya di atas, kontrol di bawah, terminal di tepi: J1 (+12 V daya) kanan, J3 (−Vout, beban luar) kiri, J2 (±12 V kontrol) bawah.
 - **2 layer, tanpa via dan tanpa kabel jumper.** Hampir semua jalur di **B.Cu** (bawah), ditambah *copper pour* GND dan PGND yang hanya bertemu di NT1. **F.Cu** (atas, ±28 cm) hanya berisi 4 penyeberangan: `+12V`, `−12V`, `vc`, dan `ss`.
-- Aturan tukang PCB terpenuhi: jalur ≥ 0,8 mm (daya 3 mm), clearance ≥ 1 mm, jarak tembaga ke tepi ≥ 1 mm, lubang terkecil 0,8 mm. DRC KiCad 0 pelanggaran, 0 belum terhubung, dan semua sambungan cocok dengan skematik. Saat dicek terhadap skematik, KiCad memberi 2 peringatan untuk L1 karena nilai dan catatannya di PCB masih yang lama (47 µH); jalur tembaganya tidak terpengaruh.
+- Aturan tukang PCB terpenuhi: jalur ≥ 0,8 mm (daya 3 mm), clearance ≥ 1 mm, jarak tembaga ke tepi ≥ 1 mm, lubang terkecil 0,8 mm. DRC KiCad 0 pelanggaran, 0 belum terhubung, dan cocok dengan skematik (parity 0).
 - Yang diperbaiki dari Rev 1 (diukur di tembaga dengan `tools/kicad/check_layout.py`):
 
   | Besaran | Rev 1 | Rev 2 |
@@ -196,7 +196,7 @@ Dari total itu, Rp23.700 berasal dari harga listing yang ditemukan, sisanya perk
 
 - **Jika lubang tidak dilapisi tembaga (non-PTH)**, 9 titik ini wajib disolder di sisi **atas dan bawah**: kaki **C11 (+12V)**, **C12 (−12V)**, **C13 (+12V)**, **C14 (−12V)**, **R10 (kaki yang dekat tepi bawah papan)**, **R13 (kaki kiri, dekat R2)**, **D4 (anoda, tanpa tanda K)**, serta **TP2** dan **TP3** (isi lubangnya dengan potongan kaki resistor). Pasang komponen itu sedikit terangkat supaya solder bisa masuk. Cek dengan multimeter sebelum memasang IC.
 - D2 dan M1 berdiri di tepi atas dengan tab menghadap ke luar. Pakai heatsink yang siripnya mengarah **ke luar papan**, karena C19 dan R14 ada di antara D2 dan M1. Kedua tab ada di node sw (berdenyut 0–30 V): jangan sentuh saat menyala, dan pakai isolator mika jika heatsink disatukan atau dipasang ke casing.
-- **L1 memakai toroid jadi 100 µH 3 A**, padahal sablon di papan masih bertuliskan `T106 47uH`; abaikan tulisan itu. Kakinya ditekuk ke dua lubang yang berjarak 10,16 mm (bor 1,4 mm). Rekatkan badannya dengan lem silikon. Kalau memakai lubang tengah, bautnya harus **nilon**, karena ada tembaga PGND di bawahnya.
+- **L1 memakai toroid jadi 100 µH 3 A**, diameter badan maksimum 30 mm (lingkaran di sablon). Kakinya ditekuk ke dua lubang yang berjarak 10,16 mm (bor 1,4 mm). Rekatkan badannya dengan lem silikon. Kalau memakai lubang tengah, bautnya harus **nilon**, karena ada tembaga PGND di bawahnya.
 - **Sebelum memesan**, cetak halaman 6 PDF pada skala 100% lalu cocokkan dengan part asli, terutama kaki potensio RV1 (jarak 5 mm, lubang 1,3 mm), dudukan fuse F1 (jarak kaki 22,5 mm), dan L1.
 - **Untuk cetak**: kirim `kicad/fab/inverting_buck_boost_kel2-cetak-pcb.pdf` (7 halaman skala 1:1: spesifikasi, F.Cu, B.Cu, F.Mask, B.Mask, F.Silkscreen, peta bor). Kalau jasa cetak menerima Gerber, lebih baik sertakan juga `kicad/fab/inverting_buck_boost_kel2-gerber.zip`.
 - Transfer toner sendiri: cetak 100%. Layer bawah pakai `kicad/fab/pdf/*-B_Cu.pdf` (**tidak** dicerminkan), layer atas pakai `*-F_Cu_mirror.pdf` (cermin), karena kertas ditempel terbalik ke tembaga.

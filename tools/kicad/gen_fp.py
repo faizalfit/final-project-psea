@@ -337,7 +337,7 @@ for lib, base in (("Capacitor_THT", "C_Rect_L7.2mm_W4.5mm_P5.00mm"),
     short = base
     finish(fp, short + "_Pad2.2mm", "Kapasitor jarak kaki 5 mm." + SHOP)
 
-# Toroid T106-26 lying flat, hand wound with 1 mm wire
+# Ready-made 100 uH 3 A toroid lying flat (outline sized for a T106 core)
 fp = pcbnew.FOOTPRINT(None)
 fp.SetAttributes(pcbnew.FP_THROUGH_HOLE)
 new_pad(fp, "1", -5.08, 9.0, 3.2, 3.2, 1.4, RR)
@@ -348,12 +348,12 @@ circle(fp, pcbnew.F_SilkS, (0, 0), 6.9, 0.12)
 circle(fp, pcbnew.F_Fab, (0, 0), 13.5, 0.1)
 circle(fp, pcbnew.F_Fab, (0, 0), 7.25, 0.1)
 circle(fp, pcbnew.F_CrtYd, (0, 0), 15.5, 0.05)
-text(fp, pcbnew.F_SilkS, "T106 47uH", 0, -10.5, 1.0)
+text(fp, pcbnew.F_SilkS, "100uH 3A", 0, -10.5, 1.0)
 fp.Reference().SetPosition(V(0, -16.5))
 fp.Value().SetPosition(V(0, 16.5))
 fp.Value().SetLayer(pcbnew.F_Fab)
 finish(fp, "L_Toroid_T106_Horizontal_P10.16mm",
-       "Toroid T106-26 (D 26,9 mm) tidur, lilit sendiri kawat 1 mm, Isat >= 8 A. "
+       "Toroid jadi 100 uH 3 A, posisi tidur, D badan maks 30 mm (seukuran T106). "
        "Lubang tengah 3,5 mm untuk baut nilon / cable tie." + SHOP)
 
 # 16 mm potentiometer (PCB legs at 5 mm pitch, or wires to a panel pot)
