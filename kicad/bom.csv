@@ -14,7 +14,7 @@
 "J1","+12V DAYA","TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal","1"
 "J2","+-12V KONTROL","TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-3-5.08_1x03_P5.08mm_Horizontal","1"
 "J3","OUTPUT","TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal","1"
-"L1","47u","PSEA_Kel2:L_Toroid_T106_Horizontal_P10.16mm","1"
+"L1","100u/3A","PSEA_Kel2:L_Toroid_T106_Horizontal_P10.16mm","1"
 "M1","IRF9540N","PSEA_Kel2:TO-220-3_Vertical_Staggered_Pad3.0mm","1"
 "Q1","2N2222A","PSEA_Kel2:TO-92_Inline_Wide_Pad1.5x2.4mm","1"
 "Q2","2N2907A","PSEA_Kel2:TO-92_Inline_Wide_Pad1.5x2.4mm","1"

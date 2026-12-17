@@ -5,7 +5,7 @@
 	(uuid "d3188593-5772-5882-8155-b6e06b43b70b")
 	(paper "A3")
 	(title_block
-		(title "Inverting Buck-Boost +12 V ke -3 ... -18 V (1,5 A)")
+		(title "Inverting Buck-Boost +12 V ke -3 ... -18 V (0,77 A)")
 		(date "2026-12-15")
 		(rev "1")
 		(company "Kelompok 2 - Perancangan Sistem Elektronika Analog")
@@ -4988,7 +4988,7 @@
 		)
 		(uuid "572422f6-949d-56de-9069-b8026bbe30af")
 	)
-	(text "Rload 12R/50W"
+	(text "Rload 2x 47R/25W"
 		(exclude_from_sim no)
 		(at 339.09 140.97 0)
 		(effects
@@ -13343,7 +13343,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "47u"
+		(property "Value" "100u/3A"
 			(at 241.3 144.78 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13387,7 +13387,7 @@
 				)
 			)
 		)
-		(property "Catatan" "T106-26, ~23 lilit kawat email 1 mm, Isat >= 8 A"
+		(property "Catatan" "Toroid jadi 100 uH 3 A (bukan lilit sendiri), DCR <= 0,1 ohm. Beban maks 2 x 47 ohm paralel di -18 V"
 			(at 238.76 143.51 0)
 			(hide yes)
 			(show_name no)

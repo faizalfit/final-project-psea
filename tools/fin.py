@@ -12,11 +12,11 @@ for r,c,l in zip(I,C[::2],('set -18 V','set -3 V')):s(a[0],r,'V(vout)',c,l);s(a[
 a[0].set_ylabel('Vout (V)');a[1].set_ylabel('Arus induktor (A)');a[1].set_xlabel('waktu (ms)');a[0].legend();a[0].set_title('Replika ideal: startup tanpa soft-start');f.tight_layout();f.savefig(G+'hasil_ideal.png',dpi=110)
 f,a=p.subplots(2,1,figsize=(9,6),sharex=True)
 for r,c,l in zip(R,C,('set -18 V','set -12 V','set -3 V')):s(a[0],r,'V(vout)',c,l);s(a[1],r,'I(L1)',c,l)
-a[0].set_ylabel('Vout (V)');a[1].set_ylabel('Arus induktor (A)');a[1].set_xlabel('waktu (ms)');a[0].legend();a[0].set_title('Komponen nyata: soft-start, lalu beban 24 ke 12 ohm pada 130 ms');f.tight_layout();f.savefig(G+'hasil_nyata_transien.png',dpi=110)
+a[0].set_ylabel('Vout (V)');a[1].set_ylabel('Arus induktor (A)');a[1].set_xlabel('waktu (ms)');a[0].legend();a[0].set_title('Komponen nyata: soft-start, lalu beban 47 ke 23,5 ohm pada 130 ms');f.tight_layout();f.savefig(G+'hasil_nyata_transien.png',dpi=110)
 r=R[0];m=r['t']>.17994;f,a=p.subplots(3,1,figsize=(9,8),sharex=True)
 s(a[0],r,'V(ramp)',C[0],'ramp',m,.17994);s(a[0],r,'V(vcl)',C[1],'kontrol (vcl)',m,.17994);s(a[1],r,'V(gate)',C[2],'gate',m,.17994);s(a[1],r,'V(sw)',C[0],'node sw',m,.17994);s(a[2],r,'I(L1)',C[0],'I(L1)',m,.17994)
 for x,y in zip(a,('V','V','A')):x.set_ylabel(y);x.legend(loc='upper right')
-a[2].set_xlabel('waktu (µs)');a[0].set_title('Komponen nyata: bentuk gelombang switching, Vout = -18 V, 12 ohm');f.tight_layout();f.savefig(G+'hasil_nyata_switching.png',dpi=110)
+a[2].set_xlabel('waktu (µs)');a[0].set_title('Komponen nyata: bentuk gelombang switching, Vout = -18 V, 23,5 ohm');f.tight_layout();f.savefig(G+'hasil_nyata_switching.png',dpi=110)
 r=I[1]
 for t in(.02,.03,.04,.05,.0599):print(t,np.interp(t,r['t'],r['V(vout)']),np.interp(t,r['t'],r['V(vc)']))
 r=R[0];print('ID pk',max(-r['Id(M1)']) if 'Id(M1)' in r else list(r)); print('sw min',r['V(sw)'].min(),'t to -17.5',r['t'][np.argmax(r['V(vout)']<-17.5)])

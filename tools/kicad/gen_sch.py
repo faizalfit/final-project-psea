@@ -42,7 +42,7 @@ for name, node in custom.items():
     sch.custom[L + ":" + name] = n
 
 sch.title = dict(
-    title="Inverting Buck-Boost +12 V ke -3 ... -18 V (1,5 A)",
+    title="Inverting Buck-Boost +12 V ke -3 ... -18 V (0,77 A)",
     date="2026-12-15",
     rev="1",
     company="Kelompok 2 - Perancangan Sistem Elektronika Analog",
@@ -303,8 +303,8 @@ for c in (c6, c9, c10):
     sch.wire(sch.pin(c, 2), (x, 154.94))
 sch.wire(sch.pin(m1, 1), (226.06, 119.38))
 sch.label("gate", (226.06, 119.38))
-l1 = sch.sym("Device:L", "L1", "47u", (238.76, 143.51), fp=FP["TOROID"], fields="R",
-             extra={"Catatan": "T106-26, ~23 lilit kawat email 1 mm, Isat >= 8 A"})
+l1 = sch.sym("Device:L", "L1", "100u/3A", (238.76, 143.51), fp=FP["TOROID"], fields="R",
+             extra={"Catatan": "Toroid jadi 100 uH 3 A (bukan lilit sendiri), DCR <= 0,1 ohm. Beban maks 2 x 47 ohm paralel di -18 V"})
 d2 = sch.sym("Device:D_Schottky_Dual_CommonCathode_AKA_Parallel", "D2", "MBR20100CT", (259.08, 132.08),
              rot=180, fp=FP["TO220"], fields="H", ref_at=(259.08, 123.19), val_at=(259.08, 125.73))
 sch.wire(sch.pin(m1, 2), (234.95, 132.08), (238.76, 132.08), (246.38, 132.08), sch.pin(d2, 2))
@@ -338,7 +338,7 @@ sch.wire((314.96, 132.08), sch.pin(c8, 1))
 sch.wire(sch.pin(c8, 2), (314.96, 154.94))
 sch.wire(sch.pin(j3, 2), (327.66, 134.62), (327.66, 154.94))
 sch.text("ke beban luar", (339.09, 138.43))
-sch.text("Rload 12R/50W", (339.09, 140.97))
+sch.text("Rload 2x 47R/25W", (339.09, 140.97))
 sch.text("C4, C7: kaki + ke GND,", (276.86, 125.73))
 sch.text("kaki - ke Vout (negatif)!", (276.86, 128.27))
 # PGND bus
